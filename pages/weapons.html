@@ -5,6 +5,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Оружие — SSA Wiki</title>
+
+<script>
+(function() {
+  const saved = localStorage.getItem('ssa-theme');
+  document.documentElement.dataset.theme =
+    saved === 'dark' ? 'dark' : 'light';
+})();
+</script>
+
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -18,6 +27,7 @@
 <a href="wiki.html">Об игре</a>
 <a href="updates.html">Версии</a>
 <a href="about.html">О проекте</a>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙 Тёмная тема</button>
 </nav>
 </header>
 
@@ -124,6 +134,24 @@
 
 </main>
 </div>
+
+<script>
+function updateThemeButton() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  document.getElementById('themeToggle').textContent =
+    dark ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+}
+
+function toggleTheme() {
+  const current = document.documentElement.dataset.theme;
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('ssa-theme', next);
+  updateThemeButton();
+}
+
+updateThemeButton();
+</script>
 
 </body>
 </html>
