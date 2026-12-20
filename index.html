@@ -1,5 +1,191 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Supreme Stickman Adventure Wiki</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="topbar"><a class="brand" href="index.html">SUPREME STICKMAN ADVENTURE<small>Русская игровая энциклопедия</small></a><nav><a href="index.html">Главная</a><a href="pages/wiki.html">Об игре</a><a href="pages/updates.html">Версии</a><a href="pages/about.html">О проекте</a></nav></header><div class="layout"><aside class="sidebar"><div class="side-title">НАВИГАЦИЯ</div><a href="index.html">⌂ Главная</a><a href="pages/wiki.html">▤ Об игре</a><a href="pages/characters.html">♙ Персонажи</a><a href="pages/gameplay.html">⚔ Игровой процесс</a><a href="pages/weapons.html">⚒ Оружие</a><a href="pages/enemies.html">☠ Враги и боссы</a><a href="pages/locations.html">⌖ Локации</a><a href="pages/updates.html">◷ Версии и обновления</a><a href="pages/about.html">ⓘ О проекте</a></aside><main class="content"><h1>Supreme Stickman Adventure Wiki</h1><p class="lead"><b>Supreme Stickman Adventure</b> — платформер для Android, в котором игрок управляет стикменом «Миша рулит», проходит уровни и сражается с врагами и боссами.</p><div class="notice"><b>Добро пожаловать!</b><br>Энциклопедия собирает сведения об игре. Статьи будут дополняться по мере уточнения информации.</div><div class="searchbox"><b>Поиск по энциклопедии</b><div class="searchrow"><input id="q" placeholder="Например: молот, босс, 0.1.5"><button onclick="doSearch()">Найти</button></div><div id="results"></div></div><h2>Разделы</h2><div class="cards"><a class="card" href="pages/wiki.html"><b>Об игре</b><small>Открыть статью</small></a><a class="card" href="pages/characters.html"><b>Персонажи</b><small>Открыть статью</small></a><a class="card" href="pages/gameplay.html"><b>Игровой процесс</b><small>Открыть статью</small></a><a class="card" href="pages/weapons.html"><b>Оружие</b><small>Открыть статью</small></a><a class="card" href="pages/enemies.html"><b>Враги и боссы</b><small>Открыть статью</small></a><a class="card" href="pages/locations.html"><b>Локации</b><small>Открыть статью</small></a><a class="card" href="pages/updates.html"><b>Версии и обновления</b><small>Открыть статью</small></a><a class="card" href="pages/about.html"><b>О проекте</b><small>Открыть статью</small></a></div><h2>Краткая информация</h2><table class="data"><tr><th>Жанр</th><td>Платформер</td></tr><tr><th>Платформа</th><td>Android</td></tr><tr><th>Главный герой</th><td>Миша рулит</td></tr><tr><th>Известные версии</th><td>0.1.5 и 0.1.6</td></tr></table><footer>Фанатская энциклопедия Supreme Stickman Adventure.</footer></main></div><script>
-const data=[["Об игре","pages/wiki.html","платформер android выпуск разработка сюжет"],["Персонажи","pages/characters.html","миша рулит зелёный белый фонарик"],["Игровой процесс","pages/gameplay.html","уровни здоровье пауза сохранение"],["Оружие","pages/weapons.html","лук деревянный меч молот топор копьё атака починка"],["Враги и боссы","pages/enemies.html","враги босс секретный скелеты"],["Локации","pages/locations.html","поле пещера локации"],["Версии и обновления","pages/updates.html","0.1.5 0.1.6 dlc weapons quest"],["О проекте","pages/about.html","энциклопедия правила"]];
-function doSearch(){let q=document.getElementById('q').value.toLowerCase().trim(),r=document.getElementById('results');if(!q){r.innerHTML='<p>Введите запрос.</p>';return}let a=data.filter(x=>(x.join(' ')).toLowerCase().includes(q));r.innerHTML=a.length?a.map(x=>'<div class="result"><a href="'+x[1]+'">'+x[0]+'</a></div>').join(''):'<p>Ничего не найдено.</p>'}
-document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
-</script></body></html>
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supreme Stickman Adventure Wiki</title>
+
+<script>
+(function() {
+  const saved = localStorage.getItem('ssa-theme');
+  document.documentElement.dataset.theme =
+    saved === 'dark' ? 'dark' : 'light';
+})();
+</script>
+
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+<a class="brand" href="index.html">
+SUPREME STICKMAN ADVENTURE
+<small>Русская игровая энциклопедия</small>
+</a>
+
+<nav>
+<a href="index.html">Главная</a>
+<a href="pages/wiki.html">Об игре</a>
+<a href="pages/updates.html">Версии</a>
+<a href="pages/about.html">О проекте</a>
+
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+🌙 Тёмная тема
+</button>
+</nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+<div class="side-title">НАВИГАЦИЯ</div>
+<a href="index.html">⌂ Главная</a>
+<a href="pages/wiki.html">▤ Об игре</a>
+<a href="pages/characters.html">♙ Персонажи</a>
+<a href="pages/gameplay.html">⚔ Игровой процесс</a>
+<a href="pages/weapons.html">⚒ Оружие</a>
+<a href="pages/enemies.html">☠ Враги и боссы</a>
+<a href="pages/locations.html">⌖ Локации</a>
+<a href="pages/updates.html">◷ Версии и обновления</a>
+<a href="pages/about.html">ⓘ О проекте</a>
+</aside>
+
+<main class="content">
+
+<h1>Supreme Stickman Adventure Wiki</h1>
+
+<p class="lead">
+<b>Supreme Stickman Adventure</b> — платформер для Android,
+в котором игрок управляет стикменом «Миша рулит»,
+проходит уровни и сражается с врагами и боссами.
+</p>
+
+<div class="notice">
+<b>Добро пожаловать!</b><br>
+Энциклопедия собирает сведения об игре.
+Статьи будут дополняться по мере уточнения информации.
+</div>
+
+<div class="searchbox">
+<b>Поиск по энциклопедии</b>
+<div class="searchrow">
+<input id="q" placeholder="Например: молот, босс, 0.1.5">
+<button onclick="doSearch()">Найти</button>
+</div>
+<div id="results"></div>
+</div>
+
+<h2>Разделы</h2>
+
+<div class="cards">
+<a class="card" href="pages/wiki.html">
+<b>Об игре</b>
+<small>Открыть статью</small>
+</a>
+
+<a class="card" href="pages/characters.html">
+<b>Персонажи</b>
+<small>Открыть статью</small>
+</a>
+
+<a class="card" href="pages/gameplay.html">
+<b>Игровой процесс</b>
+<small>Открыть статью</small>
+</a>
+
+<a class="card" href="pages/weapons.html">
+<b>Оружие</b>
+<small>Открыть статью</small>
+</a>
+
+<a class="card" href="pages/enemies.html">
+<b>Враги и боссы</b>
+<small>Открыть статью</small>
+</a>
+
+<a class="card" href="pages/locations.html">
+<b>Локации</b>
+<small>Открыть статью</small>
+</a>
+
+<a class="card" href="pages/updates.html">
+<b>Версии и обновления</b>
+<small>Открыть статью</small>
+</a>
+
+<a class="card" href="pages/about.html">
+<b>О проекте</b>
+<small>Открыть статью</small>
+</a>
+</div>
+
+<h2>Краткая информация</h2>
+
+<table class="data">
+<tr><th>Жанр</th><td>Платформер</td></tr>
+<tr><th>Платформа</th><td>Android</td></tr>
+<tr><th>Главный герой</th><td>Миша рулит</td></tr>
+<tr><th>Известные версии</th><td>0.1.5 и 0.1.6</td></tr>
+</table>
+
+<footer>
+Фанатская энциклопедия Supreme Stickman Adventure.
+</footer>
+
+</main>
+</div>
+
+<script>
+const data = [
+["Об игре","pages/wiki.html","платформер android выпуск разработка сюжет"],
+["Персонажи","pages/characters.html","миша рулит зелёный белый фонарик"],
+["Игровой процесс","pages/gameplay.html","уровни здоровье пауза сохранение"],
+["Оружие","pages/weapons.html","лук деревянный меч молот топор копьё атака починка"],
+["Враги и боссы","pages/enemies.html","враги босс секретный скелеты"],
+["Локации","pages/locations.html","поле пещера локации"],
+["Версии и обновления","pages/updates.html","0.1.5 0.1.6 dlc weapons quest"],
+["О проекте","pages/about.html","энциклопедия правила"]
+];
+
+function doSearch() {
+  let q = document.getElementById('q').value.toLowerCase().trim();
+  let r = document.getElementById('results');
+
+  if (!q) {
+    r.innerHTML = '<p>Введите запрос.</p>';
+    return;
+  }
+
+  let a = data.filter(x => x.join(' ').toLowerCase().includes(q));
+
+  r.innerHTML = a.length
+    ? a.map(x => '<div class="result"><a href="' + x[1] + '">' + x[0] + '</a></div>').join('')
+    : '<p>Ничего не найдено.</p>';
+}
+
+document.getElementById('q').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doSearch();
+});
+
+function updateThemeButton() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  document.getElementById('themeToggle').textContent =
+    dark ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+}
+
+function toggleTheme() {
+  const current = document.documentElement.dataset.theme;
+  const next = current === 'dark' ? 'light' : 'dark';
+
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('ssa-theme', next);
+
+  updateThemeButton();
+}
+
+updateThemeButton();
+</script>
+
+</body>
+</html>
