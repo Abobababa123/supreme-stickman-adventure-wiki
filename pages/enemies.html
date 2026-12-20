@@ -1,1 +1,87 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Враги и боссы — SSA Wiki</title><link rel="stylesheet" href="../assets/style.css"></head><body><header class="topbar"><a class="brand" href="../index.html">SUPREME STICKMAN ADVENTURE<small>Русская игровая энциклопедия</small></a><nav><a href="../index.html">Главная</a><a href="wiki.html">Об игре</a><a href="updates.html">Версии</a><a href="about.html">О проекте</a></nav></header><div class="layout"><aside class="sidebar"><div class="side-title">НАВИГАЦИЯ</div><a href="../pages/../index.html">Главная</a><a href="../wiki.html">Об игре</a><a href="../characters.html">Персонажи</a><a href="../gameplay.html">Игровой процесс</a><a href="../weapons.html">Оружие</a><a href="../enemies.html">Враги и боссы</a><a href="../locations.html">Локации</a><a href="../updates.html">Версии и обновления</a><a href="../about.html">О проекте</a></aside><main class="content"><p><a href="../index.html">Главная</a> › Враги и боссы</p><h1>Враги и боссы</h1><h2>Обычные враги</h2><p>В первой локации примерно шесть видов обычных врагов, во второй — примерно пять. Количество приблизительное.</p><h2>Обычные боссы</h2><p>В каждой из двух готовых локаций есть по одному обычному боссу — всего известно о двух. Босс первой локации, например, может призывать скелетов и выполнять другие особые действия.</p><h2>Секретные боссы</h2><p>В каждой готовой локации есть по одному секретному боссу. Они сильнее обычных и скрыты: игроку нужно сначала найти такого противника.</p><h2>Возвращённый противник</h2><p>Один противник, удалённый после ранней версии из-за негативной реакции игроков, позднее вернулся как секретный босс. Его имя пока не уточнено.</p></main></div></body></html>
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Враги и боссы — SSA Wiki</title>
+
+<script>
+(function() {
+  const saved = localStorage.getItem('ssa-theme');
+  document.documentElement.dataset.theme =
+    saved === 'dark' ? 'dark' : 'light';
+})();
+</script>
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+<a class="brand" href="../index.html">
+SUPREME STICKMAN ADVENTURE
+<small>Русская игровая энциклопедия</small>
+</a>
+<nav>
+<a href="../index.html">Главная</a>
+<a href="wiki.html">Об игре</a>
+<a href="updates.html">Версии</a>
+<a href="about.html">О проекте</a>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙 Тёмная тема</button>
+</nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+<div class="side-title">НАВИГАЦИЯ</div>
+<a href="../index.html">Главная</a>
+<a href="wiki.html">Об игре</a>
+<a href="characters.html">Персонажи</a>
+<a href="gameplay.html">Игровой процесс</a>
+<a href="weapons.html">Оружие</a>
+<a href="enemies.html">Враги и боссы</a>
+<a href="locations.html">Локации</a>
+<a href="updates.html">Версии и обновления</a>
+<a href="about.html">О проекте</a>
+</aside>
+
+<main class="content">
+
+<p><a href="../index.html">Главная</a> › Враги и боссы</p>
+
+<h1>Враги и боссы</h1>
+
+<h2>Обычные враги</h2>
+<p>В первой локации примерно шесть видов обычных врагов, во второй — примерно пять. Количество приблизительное.</p>
+
+<h2>Обычные боссы</h2>
+<p>В каждой из двух готовых локаций есть по одному обычному боссу — всего известно о двух. Босс первой локации, например, может призывать скелетов и выполнять другие особые действия.</p>
+
+<h2>Секретные боссы</h2>
+<p>В каждой готовой локации есть по одному секретному боссу. Они сильнее обычных и скрыты: игроку нужно сначала найти такого противника.</p>
+
+</main>
+</div>
+
+<script>
+function updateThemeButton() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  document.getElementById('themeToggle').textContent =
+    dark ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+}
+
+function toggleTheme() {
+  const current = document.documentElement.dataset.theme;
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('ssa-theme', next);
+  updateThemeButton();
+}
+
+updateThemeButton();
+</script>
+
+</body>
+</html>
